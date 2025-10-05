@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poteau Rectangulaire - Calcul Béton Armé</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/main.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header animated">
+            <h1 class="title">POTEAU RECTANGULAIRE</h1>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-grid">
+            <!-- Colonne Gauche -->
+            <div class="column">
+                <!-- Sollicitations -->
+                <div class="card animated" style="animation-delay: 0.1s;">
+                    <div class="card-title">Sollicitations</div>
+                    <div class="form-group">
+                        <label for="var_G">G [MN] = </label>
+                        <input type="text" id="var_G" placeholder="Entrez la valeur de G">
+                    </div>
+                    <div class="form-group">
+                        <label for="var_Q">Q [MN] = </label>
+                        <input type="text" id="var_Q" placeholder="Entrez la valeur de Q">
+                    </div>
+                    <div class="form-group">
+                        <label for="var_Nu">Nu [MN] = </label>
+                        <input type="text" id="var_Nu" readonly style="background-color: #f8f9fa;">
+                    </div>
+                </div>
+
+                <!-- Type du poteau -->
+                <div class="card animated" style="animation-delay: 0.3s;">
+                    <div class="card-title">Type du poteau</div>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="type1" name="var_type" value="encastré-encastré" checked>
+                            <label for="type1">encastré-encastré</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="type2" name="var_type" value="articulé-articulé">
+                            <label for="type2">articulé-articulé</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="type3" name="var_type" value="encastré-articulé">
+                            <label for="type3">encastré-articulé</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Colonne Droite -->
+            <div class="column">
+                <!-- Caractéristiques des matériaux -->
+                <div class="card animated" style="animation-delay: 0.2s;">
+                    <div class="card-title">Caractéristiques des matériaux</div>
+                    <div class="form-group">
+                        <label id="label_fc28" for="var_fc28">fc28 [MPa] = </label>
+                        <input type="text" id="var_fc28" placeholder="Entrez fc28">
+                    </div>
+                    <div class="form-group">
+                        <label for="var_fe">fe [MPa] = </label>
+                        <input type="text" id="var_fe" placeholder="Entrez fe">
+                    </div>
+                </div>
+
+                <!-- Dimensions -->
+                <div class="card animated" style="animation-delay: 0.4s;">
+                    <div class="card-title">Dimensions</div>
+                    <div class="form-group">
+                        <label for="var_a">a [m] = </label>
+                        <input type="text" id="var_a" placeholder="Entrez a">
+                    </div>
+                    <div class="form-group">
+                        <label for="var_b">b [m] = </label>
+                        <input type="text" id="var_b" placeholder="Entrez b">
+                    </div>
+                    <div class="form-group">
+                        <label for="var_L0">L0 [m] = </label>
+                        <input type="text" id="var_L0" placeholder="Entrez L0">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Date d'application -->
+        <div class="card animated" style="animation-delay: 0.5s;">
+            <div class="card-title">Date d'application de plus de la moitié des charges</div>
+            <div class="radio-group" style="display: flex; gap: 20px; flex-wrap: wrap;">
+                <div class="radio-option">
+                    <input type="radio" id="age1" name="var_d" value="après 90 jours" checked>
+                    <label for="age1">après 90 jours</label>
+                </div>
+                <div class="radio-option">
+                    <input type="radio" id="age2" name="var_d" value="avant 90 jours">
+                    <label for="age2">avant 90 jours</label>
+                </div>
+                <div class="radio-option">
+                    <input type="radio" id="age3" name="var_d" value="avant 28 jours">
+                    <label for="age3">avant 28 jours</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Boutons -->
+        <div class="button-group animated" style="animation-delay: 0.6s;">
+            <button class="btn btn-primary pulse" onclick="calcul_As()">
+                <span id="calc-text">CALCULER</span>
+                <span id="calc-loading" class="loading" style="display: none;"></span>
+            </button>
+            <button class="btn btn-secondary pulse" onclick="effacerFormulaire()">
+                EFFACER
+            </button>
+        </div>
+
+    
+        <div id="resultat" class="result-section" style="display: none;">
+            <div class="result-title">RÉSULTAT DU CALCUL</div>
+            <div id="result-content" class="result-content"></div>
+        </div>
+    </div>
+
+    <script src="../src/sercices.js"></script>
+    <script src="../scripts/main.js"></script>
+</body>
+</html>
